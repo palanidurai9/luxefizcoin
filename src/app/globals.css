@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-space-grotesk), sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  
+  --color-neon-pink: #ff1493;
+  --color-dark-black: #050505;
+  --color-purple-glow: #c000ff;
+  --color-silver-metallic: #d9d9d9;
+  
+  --shadow-neon-pink: 0 0 15px rgba(255, 20, 147, 0.5), 0 0 30px rgba(255, 20, 147, 0.2);
+  --shadow-neon-purple: 0 0 15px rgba(192, 0, 255, 0.5), 0 0 30px rgba(192, 0, 255, 0.2);
+  --shadow-neon-combined: 0 0 20px rgba(255, 20, 147, 0.3), 0 0 40px rgba(192, 0, 255, 0.3);
+  --shadow-glass: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.8);
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-spin-slow: spin 25s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities */
+@utility border-glow-pink {
+  border: 1px solid rgba(255, 20, 147, 0.3);
+  box-shadow: 0 0 10px rgba(255, 20, 147, 0.1);
+  transition: all 0.3s ease;
+  &:hover {
+    border-color: rgba(255, 20, 147, 0.8);
+    box-shadow: 0 0 15px rgba(255, 20, 147, 0.4);
+  }
+}
+
+@utility border-glow-purple {
+  border: 1px solid rgba(192, 0, 255, 0.3);
+  box-shadow: 0 0 10px rgba(192, 0, 255, 0.1);
+  transition: all 0.3s ease;
+  &:hover {
+    border-color: rgba(192, 0, 255, 0.8);
+    box-shadow: 0 0 15px rgba(192, 0, 255, 0.4);
+  }
+}
+
+@utility glassmorphism {
+  background: rgba(8, 8, 8, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility text-gradient-metallic {
+  background: linear-gradient(135deg, #ffffff 0%, #d9d9d9 50%, #888888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility text-gradient-pink-purple {
+  background: linear-gradient(135deg, #ff1493 0%, #c000ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 20, 147, 0.4);
+}
+
+/* Native CSS Fade In and Slide Up Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
