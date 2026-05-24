@@ -1,9 +1,30 @@
 "use client";
 
+import { motion } from "framer-motion";
 import FloatingCoin from "../FloatingCoin";
 import { ArrowDown } from "lucide-react";
 
 export default function Hero() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+        delayChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 25 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut" as const },
+    },
+  };
+
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
       {/* Glow Effects */}
@@ -13,46 +34,57 @@ export default function Hero() {
       {/* Hero Grid Container */}
       <div className="w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-12">
         {/* Text Area */}
-        <div className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="lg:col-span-6 flex flex-col justify-center text-left order-2 lg:order-1"
+        >
           {/* Tag */}
-          <div className="inline-flex items-center gap-2 mb-6">
+          <motion.div variants={itemVariants} className="inline-flex items-center gap-2 mb-6">
             <span className="w-8 h-[1px] bg-neon-pink" />
             <span className="text-[10px] md:text-xs font-mono font-bold tracking-[0.3em] uppercase text-neon-pink">
               Solana Blockchain Asset
             </span>
-          </div>
+          </motion.div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-[0.1em] text-white leading-tight uppercase">
+          <motion.h1
+            variants={itemVariants}
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-[0.1em] text-white leading-tight uppercase"
+          >
             Luxury Meets <br />
             <span className="text-gradient-pink-purple drop-shadow-neon-pink">Web3</span>
-          </h1>
+          </motion.h1>
 
           {/* Subtext */}
-          <p className="mt-6 text-sm md:text-base tracking-[0.15em] text-[#d9d9d9]/70 leading-relaxed font-sans max-w-lg">
+          <motion.p
+            variants={itemVariants}
+            className="mt-6 text-sm md:text-base tracking-[0.15em] text-[#d9d9d9]/70 leading-relaxed font-sans max-w-lg uppercase"
+          >
             Community Powered. <br />
             Built on Solana. <br />
             Driven by the Future.
-          </p>
+          </motion.p>
 
           {/* CTAs */}
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 max-w-md">
+          <motion.div variants={itemVariants} className="mt-10 flex flex-col sm:flex-row gap-4 max-w-md">
             <a
               href="https://join.pump.fun/HSag/jqaukllv"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 py-4 px-8 text-center text-xs font-bold tracking-[0.25em] uppercase text-black bg-white hover:bg-transparent hover:text-white border border-white transition-all duration-300 rounded-sm shadow-white/5 hover:shadow-neon-pink/40"
+              className="flex-1 py-4 px-8 text-center text-xs font-bold tracking-[0.25em] uppercase text-white bg-neon-pink/10 hover:bg-neon-pink border border-neon-pink/40 hover:border-neon-pink rounded-sm glassmorphism transition-all duration-300 shadow-[0_0_15px_rgba(255,20,147,0.1)] hover:shadow-[0_0_25px_rgba(255,20,147,0.4)]"
             >
               Buy $LXFZ
             </a>
             <a
               href="#community"
-              className="flex-1 py-4 px-8 text-center text-xs font-bold tracking-[0.25em] uppercase text-white bg-transparent border border-white/20 hover:border-purple-glow hover:text-white transition-all duration-300 rounded-sm hover:shadow-neon-purple"
+              className="flex-1 py-4 px-8 text-center text-xs font-bold tracking-[0.25em] uppercase text-white bg-purple-glow/5 hover:bg-purple-glow border border-purple-glow/30 hover:border-purple-glow rounded-sm glassmorphism transition-all duration-300 shadow-[0_0_15px_rgba(176,0,255,0.05)] hover:shadow-[0_0_25px_rgba(176,0,255,0.3)]"
             >
               Join Community
             </a>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* 3D Model Area */}
         <div className="lg:col-span-6 h-[400px] md:h-[500px] lg:h-[600px] flex items-center justify-center order-1 lg:order-2 relative">
@@ -68,7 +100,7 @@ export default function Hero() {
       <div
         className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 cursor-pointer"
         onClick={() => {
-          document.getElementById("stats")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("contract")?.scrollIntoView({ behavior: "smooth" });
         }}
       >
         <span className="text-[9px] font-mono tracking-[0.3em] uppercase text-[#d9d9d9]/40 hover:text-white transition-colors">
